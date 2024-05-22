@@ -1,5 +1,5 @@
 # Класс Film
-'''c#
+```c#
 public class Film
 {
     [Key]
@@ -10,7 +10,7 @@ public class Film
     public string Url { get; set; } = string.Empty;
     public List<FilmRating> Ratings { get; set; } = new();
 }
-'''
+```
 
 Класс Film представляет фильм и содержит его идентификатор, название, режиссера, описание, URL и список оценок. Он используется для управления данными о фильмах в приложении.
 1. Id (int): Уникальный идентификатор фильма. Является первичным ключом.
