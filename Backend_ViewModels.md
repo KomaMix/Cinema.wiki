@@ -16,8 +16,8 @@ LoginViewModel — это модель представления (ViewModel), �
 
 ## Свойства
 * Email: Поле для ввода email пользователя.
-* * Атрибуты: [Required], [EmailAddress]
+  * Атрибуты: [Required], [EmailAddress]
 * Password: Поле для ввода пароля пользователя.
-* * Атрибуты: [Required], [DataType(DataType.Password)]
+  * Атрибуты: [Required], [DataType(DataType.Password)]
 * RememberMe: Поле чекбокса для опции "Запомнить меня".
-* * Атрибут: [Display(Name = "Помнишь пароль?")]
+  * Атрибут: [Display(Name = "Помнишь пароль?")]
