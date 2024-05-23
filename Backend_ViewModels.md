@@ -53,3 +53,14 @@ public class ManageUserRolesViewModel
     public string UserId { get; set; }
 }
 ```
+
+# RegisterViewModel
+RegisterViewModel — это модель представления (ViewModel), используемая для передачи данных между формой регистрации и контроллером. Она обеспечивает валидацию данных и структурирует ввод пользователя.
+
+## Свойства
+* Email: Поле для ввода email пользователя.
+  * Атрибуты: [Required], [EmailAddress]
+* Password: Поле для ввода пароля пользователя.
+  * Атрибуты: [Required], [DataType(DataType.Password)]
+* ConfirmPassword: Поле для повторного ввода пароля пользователя, используемое для подтверждения.
+  * Атрибуты: [DataType(DataType.Password)], [Display(Name = "Повторите пароль")], [Compare("Password", ErrorMessage = "Пароли не совпадают")]
