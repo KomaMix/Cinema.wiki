@@ -173,3 +173,30 @@ public IActionResult Roles()
     return View(roles);
 }
 ```
+
+Создание новой роли
+* GET Create - Возвращает представление формы для создания новой роли.
+```c#
+public IActionResult Create() => View();
+```
+
+* POST Create - Обрабатывает данные, введенные пользователем в форму создания новой роли, и создает новую роль.
+```c#
+[HttpPost]
+public async Task<IActionResult> Create(string roleName)
+{
+    if (!string.IsNullOrEmpty(roleName))
+    {
+        var result = await _roleManager.CreateAsync(new IdentityRole(roleName));
+        if (result.Succeeded)
+        {
+            return RedirectToAction("Roles");
+        }
+        foreach (var error in result.Errors)
+        {
+            ModelState.AddModelError("", error.Description);
+        }
+    }
+    return View();
+}
+```
