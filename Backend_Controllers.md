@@ -53,10 +53,32 @@ public AccountController(UserManager<ApplicationUser> userManager, SignInManager
 
 ## Действия контроллера
 Регистрация
-* GET Register
-
-  Возвращает представление формы регистрации.
+* GET Register - возвращает представление формы регистрации.
 ```c#
 [HttpGet]
 public IActionResult Register() => View();
+```
+
+* POST Register - Обрабатывает данные, введенные пользователем в форму регистрации, создает нового пользователя и выполняет вход.
+```c#
+[HttpPost]
+public async Task<IActionResult> Register(RegisterViewModel model)
+{
+    if (ModelState.IsValid)
+    {
+        var user = new ApplicationUser { UserName = model.Email, Email = model.Email };
+        var result = await _userManager.CreateAsync(user, model.Password);
+        if (result.Succeeded)
+        {
+            await _signInManager.SignInAsync(user, isPersistent: false);
+            return RedirectToAction("Films", "Home");
+        }
+
+        foreach (var error in result.Errors)
+        {
+            ModelState.AddModelError(string.Empty, error.Description);
+        }
+    }
+    return View(model);
+}
 ```
