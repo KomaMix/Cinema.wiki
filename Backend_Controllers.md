@@ -82,3 +82,40 @@ public async Task<IActionResult> Register(RegisterViewModel model)
     return View(model);
 }
 ```
+
+Вход в систему
+* GET Login - Возвращает представление формы входа.
+```c#
+[HttpGet]
+public IActionResult Login() => View();
+```
+
+* POST Login - Обрабатывает данные, введенные пользователем в форму входа, и выполняет аутентификацию.
+```c#
+[HttpPost]
+public async Task<IActionResult> Login(LoginViewModel model)
+{
+    if (ModelState.IsValid)
+    {
+        var result = await _signInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
+        if (result.Succeeded)
+        {
+            return RedirectToAction("Films", "Home");
+        }
+        ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+    }
+
+    return View(model);
+}
+```
+
+Выход из системы
+* POST Logout - Выполняет выход пользователя из системы.
+```c#
+[HttpPost]
+public async Task<IActionResult> Logout()
+{
+    await _signInManager.SignOutAsync();
+    return RedirectToAction("Films", "Home");
+}
+```
