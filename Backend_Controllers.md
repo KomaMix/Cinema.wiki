@@ -4,3 +4,12 @@
 ## Основные аспекты контроллеров
 ### 1. Создание контроллера:
 Контроллеры в ASP.NET MVC обычно располагаются в папке Controllers и наследуются от класса Controller. Например:
+```c#
+public class HomeController : Controller
+{
+    public IActionResult Index()
+    {
+        return View();
+    }
+}
+```
