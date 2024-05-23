@@ -36,3 +36,26 @@ public class AdminController : Controller
     }
 }
 ```
+
+# AccountController
+Контроллер AccountController отвечает за управление действиями, связанными с учетными записями пользователей, такими как регистрация, вход в систему и выход из системы. Он взаимодействует с UserManager и SignInManager для выполнения операций с пользователями.
+
+## Конструктор
+
+```c#
+public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+{
+    _userManager = userManager;
+    _signInManager = signInManager;
+}
+```
+Конструктор принимает UserManager и SignInManager через внедрение зависимостей (Dependency Injection), что позволяет управлять пользователями и их аутентификацией.
+
+## Действия контроллера
+Регистрация
+* GET Register
+Возвращает представление формы регистрации.
+```c#
+[HttpGet]
+public IActionResult Register() => View();
+```
