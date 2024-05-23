@@ -21,3 +21,19 @@ LoginViewModel — это модель представления (ViewModel), �
   * Атрибуты: [Required], [DataType(DataType.Password)]
 * RememberMe: Поле чекбокса для опции "Запомнить меня".
   * Атрибут: [Display(Name = "Помнишь пароль?")]
+
+```c#
+public class LoginViewModel
+{
+	[Required]
+	[EmailAddress]
+	public string Email { get; set; }
+
+	[Required]
+	[DataType(DataType.Password)]
+	public string Password { get; set; }
+
+	[Display(Name = "Помнишь пароль?")]
+	public bool RememberMe { get; set; }
+}
+```
