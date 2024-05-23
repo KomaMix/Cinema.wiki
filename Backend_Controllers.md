@@ -23,3 +23,16 @@ public class HomeController : Controller
 * JsonResult (данные в формате JSON)
 * RedirectResult (перенаправление)
 * ContentResult (простое текстовое содержимое)
+
+### 4. Фильтры:
+Фильтры позволяют выполнять код до или после выполнения действия. Они полезны для аутентификации, авторизации, логирования и других задач. Примеры фильтров включают Authorize, ActionFilter, ExceptionFilter и другие.
+```c#
+[Authorize]
+public class AdminController : Controller
+{
+    public IActionResult Dashboard()
+    {
+        return View();
+    }
+}
+```
