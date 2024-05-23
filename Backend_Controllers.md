@@ -119,3 +119,34 @@ public async Task<IActionResult> Logout()
     return RedirectToAction("Films", "Home");
 }
 ```
+
+# HomeController
+Контроллер HomeController отвечает за обработку запросов, связанных с домашней страницей и отображением списка фильмов. Он взаимодействует с репозиторием фильмов IFilmRepository для получения данных о фильмах.
+
+## Конструктор
+```c#
+public HomeController(IFilmRepository repository)
+{
+    this.repository = repository;
+}
+```
+Конструктор принимает объект IFilmRepository через внедрение зависимостей (Dependency Injection), что позволяет контроллеру получать доступ к данным фильмов.
+
+## Действия контроллера
+Главная страница
+* Index - Возвращает представление главной страницы.
+```c#
+public IActionResult Index()
+{
+    return View();
+}
+```
+
+Список фильмов
+* Films - Возвращает представление со списком всех фильмов, включая их рейтинги.
+```c#
+public IActionResult Films()
+{
+    return View(repository.Films.Include(f => f.Ratings).ToList());
+}
+```
