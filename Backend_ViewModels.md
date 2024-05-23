@@ -64,3 +64,20 @@ RegisterViewModel — это модель представления (ViewModel)
   * Атрибуты: [Required], [DataType(DataType.Password)]
 * ConfirmPassword: Поле для повторного ввода пароля пользователя, используемое для подтверждения.
   * Атрибуты: [DataType(DataType.Password)], [Display(Name = "Повторите пароль")], [Compare("Password", ErrorMessage = "Пароли не совпадают")]
+```c#
+public class RegisterViewModel
+{
+	[Required]
+	[EmailAddress]
+	public string Email { get; set; }
+
+	[Required]
+	[DataType(DataType.Password)]
+	public string Password { get; set; }
+
+	[DataType(DataType.Password)]
+	[Display(Name = "Повторите пароль")]
+	[Compare("Password", ErrorMessage = "Пароли не совпадают")]
+	public string ConfirmPassword { get; set; }
+}
+```
