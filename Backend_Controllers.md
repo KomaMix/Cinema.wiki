@@ -150,3 +150,26 @@ public IActionResult Films()
     return View(repository.Films.Include(f => f.Ratings).ToList());
 }
 ```
+
+# RolesController
+Контроллер RolesController отвечает за управление ролями пользователей в приложении. Он позволяет просматривать существующие роли и создавать новые. Контроллер защищен атрибутом [Authorize(Roles = "Admin")], что ограничивает доступ к действиям только пользователями с ролью "Admin".
+
+## Конструктор
+```c#
+public RolesController(RoleManager<IdentityRole> roleManager)
+{
+    _roleManager = roleManager;
+}
+```
+Конструктор принимает RoleManager<IdentityRole> через внедрение зависимостей (Dependency Injection), что позволяет контроллеру управлять ролями.
+
+## Действия контроллера
+Просмотр ролей
+* Roles - Возвращает представление со списком всех ролей.
+```c#
+public IActionResult Roles()
+{
+    var roles = _roleManager.Roles;
+    return View(roles);
+}
+```
