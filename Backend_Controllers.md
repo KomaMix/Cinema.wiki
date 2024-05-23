@@ -55,7 +55,7 @@ public AccountController(UserManager<ApplicationUser> userManager, SignInManager
 Регистрация
 * GET Register
 
-Возвращает представление формы регистрации.
+  Возвращает представление формы регистрации.
 ```c#
 [HttpGet]
 public IActionResult Register() => View();
