@@ -81,3 +81,19 @@ public class RegisterViewModel
 	public string ConfirmPassword { get; set; }
 }
 ```
+
+# UserRolesViewModel
+UserRolesViewModel — это модель представления (ViewModel), используемая для передачи данных о пользователях и их ролях между контроллером и представлением. Она предоставляет удобный способ структурировать информацию о пользователях и их текущих ролях.
+
+## Свойства
+UserId: Идентификатор пользователя.
+Email: Email пользователя.
+Roles: Коллекция ролей, которыми обладает пользователь.
+```c#
+public class UserRolesViewModel
+{
+    public string UserId { get; set; }
+    public string Email { get; set; }
+    public IEnumerable<string> Roles { get; set; }
+}
+```
