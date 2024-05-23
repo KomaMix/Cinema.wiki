@@ -30,7 +30,7 @@ public class HomeController : Controller
 [Authorize]
 public class AdminController : Controller
 {
-    public IActionResult Dashboard()
+    public IActionResult Login()
     {
         return View();
     }
