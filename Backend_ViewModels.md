@@ -37,3 +37,19 @@ public class LoginViewModel
 	public bool RememberMe { get; set; }
 }
 ```
+
+# ManageUserRolesViewModel
+ManageUserRolesViewModel — это модель представления (ViewModel), используемая для передачи данных между формой управления ролями пользователя и контроллером. Она помогает структурировать информацию о ролях пользователя и их выборе.
+
+## Свойства
+* RoleName: Имя роли.
+* Selected: Флаг, указывающий, выбрана ли роль для пользователя.
+* UserId: Идентификатор пользователя.
+```c#
+public class ManageUserRolesViewModel
+{
+    public string RoleName { get; set; }
+    public bool Selected { get; set; }
+    public string UserId { get; set; }
+}
+```
