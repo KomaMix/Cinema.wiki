@@ -23,3 +23,49 @@ public class HomeController : Controller
     }
 }
 ```
+
+### ### Models
+Модели (Models) представляют собой данные и логику работы с этими данными. Модели используются для взаимодействия с базой данных, выполнения бизнес-логики и других операций, связанных с данными. Они содержат свойства, которые соответствуют полям в базе данных.
+
+Пример модели:
+```c#
+public class User
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Email { get; set; }
+}
+```
+
+### ### ViewModels
+ViewModels (модели представлений) предназначены для передачи данных между контроллерами и представлениями. Они содержат данные, которые необходимо отобразить на странице, и могут включать в себя свойства из различных моделей. ViewModels помогают разделить логику представления и бизнес-логику, обеспечивая более чистую и управляемую архитектуру.
+
+Пример ViewModel:
+```c#
+public class UserViewModel
+{
+    public string Name { get; set; }
+    public string Email { get; set; }
+    public string DisplayMessage { get; set; }
+}
+```
+
+### Views
+Представления (Views) отвечают за отображение данных на веб-странице. Они получают данные от контроллеров через ViewModels и рендерят HTML, который отправляется пользователю. Представления обычно создаются с использованием Razor-синтаксиса, что позволяет легко интегрировать C# код с HTML.
+
+Пример представления (Index.cshtml):
+```c#
+@model UserViewModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Пользовательская страница</title>
+</head>
+<body>
+    <h1>@Model.Name</h1>
+    <p>Email: @Model.Email</p>
+    <p>@Model.DisplayMessage</p>
+</body>
+</html>
+```
